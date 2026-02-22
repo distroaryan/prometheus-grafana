@@ -1,0 +1,8 @@
+services:
+  k6:
+    image: grafana/k6:latest
+    volumes:
+      - ./api_test.js:/scripts/api_test.js
+    command: run /scripts/api_test.js
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
